@@ -12,3 +12,27 @@ class RegisterForm(forms.ModelForm):
             "email",
             "password",
         )
+        labels = { 
+            "username": "Username",
+            "last_name": "Last Name",
+            "first_name": "First Name",
+            "email": "E-mail",
+            "password": "Password"
+        },
+        help_texts = {
+            'email': 'Digite um e-mail válido',
+        },
+        error_messages = {
+            'username': {
+                'required': 'Campo obrigatório',
+                'max-length': 'Máximo de 150 caracteres',
+            }
+        },
+        widgets = {  # noqa: RUF012
+            'password': forms.PasswordInput(attrs={
+                'placeholder': 'Digite sua senha',
+            }),
+            'first_name': forms.TextInput(attrs={
+                'placeholder': 'Digite seu primeiro nome',
+            })
+        }
