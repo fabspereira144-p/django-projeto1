@@ -1,5 +1,6 @@
 from django import forms
 from django.contrib.auth.models import User
+from django.core.exceptions import ValidationError
 
 
 def add_attr(field, attr_name, attr_new_val):
@@ -61,3 +62,17 @@ class RegisterForm(forms.ModelForm):
             "email": "E-mail",
             "password": "Password"
         },
+
+    def clean_password(self):
+        data = self.cleaned_data.get('password')
+
+        if '123' in data:
+            raise ValidationError(
+                'Não utilize uma senha tão óbvia. %(value)s é uma péssima senha.',
+                code='password_no_123',
+                params={'value': '123'},
+            )
+
+        return data
+    
+    
