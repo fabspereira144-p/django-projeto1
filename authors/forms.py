@@ -6,13 +6,16 @@ def add_attr(field, attr_name, attr_new_val):
     existing_attr = field.widget.attrs.get(attr_name, '')
     field.widget.attrs[attr_name] = f'{existing_attr} {attr_new_val}'.strip()
 
+def add_placeholder(field, placeholder_val):
+    field.widget.attrs['placeholder'] = placeholder_val
+
 class RegisterForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        add_attr(self.fields['username'], 'placeholder', 'Digite seu nome de usuário'),
-        add_attr(self.fields['first_name'], 'placeholder', 'Digite seu primeiro nome'),
-        add_attr(self.fields['last_name'], 'placeholder', 'Digite seu último nome'),
-        add_attr(self.fields['email'], 'placeholder', 'Digite seu e-mail'),
+        add_placeholder(self.fields['username'], 'Digite seu nome de usuário')
+        add_placeholder(self.fields['first_name'], 'Digite seu primeiro nome')
+        add_placeholder(self.fields['last_name'], 'Digite seu último nome')
+        add_placeholder(self.fields['email'], 'Digite seu e-mail')
 
     password = forms.CharField(
         required=True,
