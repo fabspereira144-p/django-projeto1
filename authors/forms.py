@@ -85,3 +85,14 @@ class RegisterForm(forms.ModelForm):
             )
 
         return data
+
+    def clean_last_name(self):
+        data = self.cleaned_data.get('last_name')
+
+        if data.isnumeric():
+            raise ValidationError(
+                'O último nome não pode conter números.',
+                code='last_name_no_numeric',
+            )
+
+        return data
