@@ -74,5 +74,14 @@ class RegisterForm(forms.ModelForm):
             )
 
         return data
-    
-    
+
+    def clean_first_name(self):
+        data = self.cleaned_data.get('first_name')
+
+        if data.isnumeric():
+            raise ValidationError(
+                'O primeiro nome não pode conter números.',
+                code='first_name_no_numeric',
+            )
+
+        return data
