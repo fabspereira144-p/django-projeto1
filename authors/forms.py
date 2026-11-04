@@ -68,7 +68,7 @@ class RegisterForm(forms.ModelForm):
             "email",
             "password",
         )
-        labels = {  # noqa: RUF012
+        labels = {  
             "username": "Username",
             "last_name": "Last Name",
             "first_name": "First Name",
