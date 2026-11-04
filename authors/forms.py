@@ -105,4 +105,5 @@ class RegisterForm(forms.ModelForm):
         if password != password2:
             raise ValidationError({
                 'password': 'As senhas devem ser iguais.',
+                'password2': 'As senhas devem ser iguais.',
             })
