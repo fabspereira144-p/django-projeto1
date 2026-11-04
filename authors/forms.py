@@ -1,3 +1,5 @@
+import re
+
 from django import forms
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
@@ -9,6 +11,16 @@ def add_attr(field, attr_name, attr_new_val):
 
 def add_placeholder(field, placeholder_val):
     add_attr(field, 'placeholder', placeholder_val)
+
+def strong_password(password):
+    regex = re.compile(r'^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!@#$%^&*()_+{}":;\',.<>/?]).{8,}$')
+
+    if not regex.match(password):
+        raise ValidationError((
+            'A senha deve conter pelo menos uma letra maiúscula, uma letra minúscula, um número e um caractere especial.'
+        ),
+            code='invalid',
+        )
 
 class RegisterForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
@@ -30,6 +42,7 @@ class RegisterForm(forms.ModelForm):
             'Sua senha não pode ser muito semelhante a suas outras informações pessoais.'
         ),
         label='Senha',
+        validators=[strong_password]
     )
 
     password2 = forms.CharField(
