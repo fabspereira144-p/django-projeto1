@@ -17,3 +17,13 @@ class AuthorRegisterFormUnitTest(TestCase):
         form = RegisterForm()
         actual_placeholder = form[field].field.widget.attrs['placeholder']
         self.assertEqual(placeholder, actual_placeholder)
+
+    @parameterized.expand([
+        ('password', 'Sua senha não pode ser muito semelhante a suas outras informações pessoais.'),
+        ('password2', 'Digite a mesma senha de antes, para verificação.'),
+        ('email', 'Utilize um e-mail válido.'),
+    ])
+    def test_field_help_text(self, field, help_text):
+        form = RegisterForm()
+        actual_help_text = form[field].field.help_text
+        self.assertEqual(help_text, actual_help_text)
