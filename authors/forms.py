@@ -29,12 +29,12 @@ class RegisterForm(forms.ModelForm):
         add_placeholder(self.fields['first_name'], 'Digite seu primeiro nome')
         add_placeholder(self.fields['last_name'], 'Digite seu último nome')
         add_placeholder(self.fields['email'], 'Digite seu e-mail')
+        add_placeholder(self.fields['password'], 'Digite sua senha')
+        add_placeholder(self.fields['password2'], 'Confirme sua senha')
 
     password = forms.CharField(
         required=True,
-        widget=forms.PasswordInput(attrs={
-            'placeholder': 'Digite sua senha',
-        }),
+        widget=forms.PasswordInput(),
         error_messages={
             'required': 'Campo obrigatório',
         },
@@ -47,9 +47,7 @@ class RegisterForm(forms.ModelForm):
 
     password2 = forms.CharField(
         required=True,
-        widget=forms.PasswordInput(attrs={
-            'placeholder': 'Confirme sua senha',
-        }),
+        widget=forms.PasswordInput(),
         label='Confirme sua senha',
         error_messages={
             'required': 'Campo obrigatório',
