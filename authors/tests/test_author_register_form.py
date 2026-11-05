@@ -1,8 +1,7 @@
-from typing import Any
 from unittest import TestCase
 
 from django.test import TestCase as DjangoTestCase
-from django.urls import resolve, reverse
+from django.urls import reverse
 from parameterized import parameterized
 
 from authors.forms import RegisterForm
@@ -58,11 +57,15 @@ class AuthorRegisterFormIntegrationTest(DjangoTestCase):
         return super().setUp(*args, **kwargs)
 
     @parameterized.expand([
-        ('username', 'Este campo é obrigatório.'),
-
+        ('username', 'Este campo é obrigatório.'), #tupla
+        ('first_name', 'Este campo é obrigatório.'),
+        ('last_name', 'Este campo é obrigatório.'),
+        ('email', 'Este campo é obrigatório.'),
+        ('password', 'Este campo é obrigatório.'),
+        ('password2', 'Este campo é obrigatório.'),
     ])
     def test_fields_cannot_be_empty(self, field, error_message):
-        self.form_data[field] = ''
+        self.form_data[field] = '' # pega o primeiro valor da tupla e atribui uma string vazia
         url = reverse('authors:create')
-        response = self.client.post(url, data=self.form_data, follow=True)
+        response = self.client.post(url, data=self.form_data, follow=True) # o follow=True faz com que o client siga redirecionamentos, se houver
         self.assertIn(error_message, response.content.decode('utf-8'))

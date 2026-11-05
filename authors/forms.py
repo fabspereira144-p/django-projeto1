@@ -32,11 +32,27 @@ class RegisterForm(forms.ModelForm):
         add_placeholder(self.fields['password'], 'Digite sua senha')
         add_placeholder(self.fields['password2'], 'Confirme sua senha')
 
+    first_name = forms.CharField(
+        required=True,
+        error_messages={
+            'required': 'Este campo é obrigatório.',
+        },
+        label='Primeiro nome',
+    )
+
+    last_name = forms.CharField(
+        required=True,
+        error_messages={
+            'required': 'Este campo é obrigatório.',
+        },
+        label='Último nome',
+    )
+
     email = forms.EmailField(
         required=True,
         help_text='Utilize um e-mail válido.',
         error_messages={
-            'required': 'Campo obrigatório',
+            'required': 'Este campo é obrigatório.',
         },
         label='E-mail',
     )
@@ -45,7 +61,7 @@ class RegisterForm(forms.ModelForm):
         required=True,
         widget=forms.PasswordInput(),
         error_messages={
-            'required': 'Campo obrigatório',
+            'required': 'Este campo é obrigatório.',
         },
         help_text=(
             'Sua senha não pode ser muito semelhante a suas outras informações pessoais.'
@@ -59,7 +75,7 @@ class RegisterForm(forms.ModelForm):
         widget=forms.PasswordInput(),
         label='Confirme sua senha',
         error_messages={
-            'required': 'Campo obrigatório',
+            'required': 'Este campo é obrigatório.',
         },
         help_text=(
             'Digite a mesma senha de antes, para verificação.'
