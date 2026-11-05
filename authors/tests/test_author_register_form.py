@@ -1,4 +1,8 @@
-from django.test import TestCase
+from typing import Any
+from unittest import TestCase
+
+from django.test import TestCase as DjangoTestCase
+from django.urls import resolve, reverse
 from parameterized import parameterized
 
 from authors.forms import RegisterForm
@@ -40,3 +44,25 @@ class AuthorRegisterFormUnitTest(TestCase):
         form = RegisterForm()
         actual_label = form[field].field.label
         self.assertEqual(label, actual_label)
+
+class AuthorRegisterFormIntegrationTest(DjangoTestCase):
+    def setUp(self, *args, **kwargs):
+        self.form_data = {
+            'username': 'my_user',
+            'first_name': 'my_first_name',
+            'last_name': 'my_last_name',
+            'email': 'my_email@example.com',
+            'password': 'Str0ngP@ssword',
+            'password2': 'Str0ngP@ssword',
+        }
+        return super().setUp(*args, **kwargs)
+
+    @parameterized.expand([
+        ('username', 'Este campo é obrigatório.'),
+
+    ])
+    def test_fields_cannot_be_empty(self, field, error_message):
+        self.form_data[field] = ''
+        url = reverse('authors:create')
+        response = self.client.post(url, data=self.form_data, follow=True)
+        self.assertIn(error_message, response.content.decode('utf-8'))
