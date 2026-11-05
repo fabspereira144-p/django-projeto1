@@ -13,7 +13,7 @@ class AuthorRegisterFormUnitTest(TestCase):
         ('password', 'Digite sua senha'),
         ('password2', 'Confirme sua senha'),
     ])
-    def test_field_placeholder(self, field, placeholder):
+    def test_fields_placeholder(self, field, placeholder):
         form = RegisterForm()
         actual_placeholder = form[field].field.widget.attrs['placeholder']
         self.assertEqual(placeholder, actual_placeholder)
@@ -23,7 +23,20 @@ class AuthorRegisterFormUnitTest(TestCase):
         ('password2', 'Digite a mesma senha de antes, para verificação.'),
         ('email', 'Utilize um e-mail válido.'),
     ])
-    def test_field_help_text(self, field, help_text):
+    def test_fields_help_text(self, field, help_text):
         form = RegisterForm()
         actual_help_text = form[field].field.help_text
         self.assertEqual(help_text, actual_help_text)
+
+    @parameterized.expand([
+        ('username', 'Usuário'),
+        ('last_name', 'Último nome'),
+        ('first_name', 'Primeiro nome'),
+        ('email', 'E-mail'),
+        ('password', 'Senha'),
+        ('password2', 'Confirme sua senha')
+    ])
+    def test_fields_label(self, field, label):
+        form = RegisterForm()
+        actual_label = form[field].field.label
+        self.assertEqual(label, actual_label)

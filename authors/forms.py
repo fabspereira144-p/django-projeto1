@@ -77,46 +77,13 @@ class RegisterForm(forms.ModelForm):
             "password2",
         )
         labels = {  
-            "username": "Username",
-            "last_name": "Last Name",
-            "first_name": "First Name",
+            "username": "Usuário",
+            "last_name": "Último nome",
+            "first_name": "Primeiro nome",
             "email": "E-mail",
-            "password": "Password"
+            "password": "Senha",
+            "password2": "Confirme sua senha"
         },
-
-    def clean_password(self):
-        data = self.cleaned_data.get('password')
-
-        if '123' in data:
-            raise ValidationError(
-                'Não utilize uma senha tão óbvia. %(value)s é uma péssima senha.',
-                code='password_no_123',
-                params={'value': '123'},
-            )
-
-        return data
-
-    def clean_first_name(self):
-        data = self.cleaned_data.get('first_name')
-
-        if data.isnumeric():
-            raise ValidationError(
-                'O primeiro nome não pode conter números.',
-                code='first_name_no_numeric',
-            )
-
-        return data
-
-    def clean_last_name(self):
-        data = self.cleaned_data.get('last_name')
-
-        if data.isnumeric():
-            raise ValidationError(
-                'O último nome não pode conter números.',
-                code='last_name_no_numeric',
-            )
-
-        return data
 
     def clean(self):
         cleaned_data = super().clean()
