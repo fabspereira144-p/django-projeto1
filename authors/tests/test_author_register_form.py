@@ -116,6 +116,24 @@ class AuthorRegisterFormIntegrationTest(DjangoTestCase):
         self.client.post(url, data=self.form_data, follow=True) # cria o usuário
 
         response = self.client.post(url, data=self.form_data, follow=True) # tenta criar o mesmo usuário novamente
-        
+
         msg = 'Este e-mail já está em uso.'
         self.assertIn(msg, response.content.decode('utf-8'))
+
+    def test_author_created_can_login(self):
+        url = reverse('authors:create')
+
+        self.form_data.update({
+            'username': 'my_user',
+            'password': 'Str0ngP@ssword',
+            'password2': 'Str0ngP@ssword',
+        })
+
+        self.client.post(url, data=self.form_data, follow=True)
+
+        is_authenticated = self.client.login(
+            username= 'my_user',
+            password= 'Str0ngP@ssword',
+        )
+
+        self.assertTrue(is_authenticated)
