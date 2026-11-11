@@ -113,6 +113,13 @@ class RegisterForm(forms.ModelForm):
             "password2": "Confirme sua senha"
         },
 
+    def clean_email(self):
+        email = self.cleaned_data.get('email', '')
+        existing_email = User.objects.filter(email=email).exists()
+        if existing_email:
+            raise ValidationError('Este e-mail já está em uso.')
+        return email
+
     def clean(self):
         cleaned_data = super().clean()
         password = cleaned_data.get('password')

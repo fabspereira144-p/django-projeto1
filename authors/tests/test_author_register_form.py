@@ -110,3 +110,12 @@ class AuthorRegisterFormIntegrationTest(DjangoTestCase):
         url = reverse('authors:create')
         response = self.client.get(url)
         self.assertEqual(response.status_code, 404)
+
+    def test_email_already_exists(self):
+        url = reverse('authors:create')
+        self.client.post(url, data=self.form_data, follow=True) # cria o usuário
+
+        response = self.client.post(url, data=self.form_data, follow=True) # tenta criar o mesmo usuário novamente
+        
+        msg = 'Este e-mail já está em uso.'
+        self.assertIn(msg, response.content.decode('utf-8'))
