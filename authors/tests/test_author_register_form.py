@@ -86,3 +86,22 @@ class AuthorRegisterFormIntegrationTest(DjangoTestCase):
 
         msg = 'O nome de usuário deve ter no máximo 150 caracteres.'
         self.assertIn(msg, response.content.decode('utf-8'))
+
+    def test_passwords_field_have_lower_upper_case_letters_numbers_and_special_characters(self):
+        self.form_data['password'] = 'abc123' # não atende aos requisitos
+        url = reverse('authors:create')
+        response = self.client.post(url, data=self.form_data, follow=True)
+
+        msg = 'A senha deve conter pelo menos uma letra maiúscula, uma letra minúscula, um número e um caractere especial.'
+        self.assertIn(msg, response.content.decode('utf-8'))
+
+    def test_passwords_must_match(self):
+        self.form_data['password'] = 'Str0ngP@ssword'
+        self.form_data['password2'] = 'OutraSenhaDiferente123'
+        
+        url = reverse('authors:create')
+        response = self.client.post(url, data=self.form_data, follow=True)
+        
+        msg = 'As senhas devem ser iguais.'
+        
+        self.assertIn(msg, response.content.decode('utf-8'))
