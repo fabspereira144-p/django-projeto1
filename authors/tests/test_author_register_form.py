@@ -105,3 +105,8 @@ class AuthorRegisterFormIntegrationTest(DjangoTestCase):
         msg = 'As senhas devem ser iguais.'
         
         self.assertIn(msg, response.content.decode('utf-8'))
+
+    def test_send_get_request_to_author_create_view_returns_404(self):
+        url = reverse('authors:create')
+        response = self.client.get(url)
+        self.assertEqual(response.status_code, 404)
