@@ -70,3 +70,19 @@ class AuthorRegisterFormIntegrationTest(DjangoTestCase):
         url = reverse('authors:create')
         response = self.client.post(url, data=self.form_data, follow=True) # o follow=True faz com que o client siga redirecionamentos, se houver
         self.assertIn(error_message, response.content.decode('utf-8'))
+
+    def test_username_min_length_should_be_4(self):
+        self.form_data['username'] = 'jo' # menos de 4 caracteres
+        url = reverse('authors:create')
+        response = self.client.post(url, data=self.form_data, follow=True)
+
+        msg = 'O nome de usuário deve ter pelo menos 4 caracteres.'
+        self.assertIn(msg, response.content.decode('utf-8'))
+        
+    def test_username_max_length_should_be_150(self):
+        self.form_data['username'] = 'A' * 151 # mais de 150 caracteres
+        url = reverse('authors:create')
+        response = self.client.post(url, data=self.form_data, follow=True)
+
+        msg = 'O nome de usuário deve ter no máximo 150 caracteres.'
+        self.assertIn(msg, response.content.decode('utf-8'))

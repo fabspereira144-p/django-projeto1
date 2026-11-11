@@ -36,9 +36,12 @@ class RegisterForm(forms.ModelForm):
         required=True,
         error_messages={
             'required': 'Este campo é obrigatório.',
+            'min_length': 'O nome de usuário deve ter pelo menos 4 caracteres.',
+            'max_length': 'O nome de usuário deve ter no máximo 150 caracteres.',
         },
         label='Usuário',
         help_text='Obrigatório. 150 caracteres ou menos. Letras, dígitos e @/./+/-/_ apenas.',
+        min_length=4, max_length=150,
     )
 
     first_name = forms.CharField(
