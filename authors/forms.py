@@ -32,6 +32,15 @@ class RegisterForm(forms.ModelForm):
         add_placeholder(self.fields['password'], 'Digite sua senha')
         add_placeholder(self.fields['password2'], 'Confirme sua senha')
 
+    username = forms.CharField(
+        required=True,
+        error_messages={
+            'required': 'Este campo é obrigatório.',
+        },
+        label='Usuário',
+        help_text='Obrigatório. 150 caracteres ou menos. Letras, dígitos e @/./+/-/_ apenas.',
+    )
+
     first_name = forms.CharField(
         required=True,
         error_messages={

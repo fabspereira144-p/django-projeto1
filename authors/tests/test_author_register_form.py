@@ -25,6 +25,7 @@ class AuthorRegisterFormUnitTest(TestCase):
         ('password', 'Sua senha não pode ser muito semelhante a suas outras informações pessoais.'),
         ('password2', 'Digite a mesma senha de antes, para verificação.'),
         ('email', 'Utilize um e-mail válido.'),
+        ('username', 'Obrigatório. 150 caracteres ou menos. Letras, dígitos e @/./+/-/_ apenas.')
     ])
     def test_fields_help_text(self, field, help_text):
         form = RegisterForm()
