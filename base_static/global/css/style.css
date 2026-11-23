@@ -287,6 +287,15 @@ h1, h2, h3, h4, h5, h6 {
     background: var(--color-primary-dark);
 }
 
+.plaintext-button {
+    display: inline;
+    border: none;
+    background: none;
+    color: var(--color-primary);
+    cursor: pointer;
+    font-size: 1.6rem;
+}
+
 /* MESSAGES */
 .message {
   padding: 1rem;
@@ -377,6 +386,10 @@ h1, h2, h3, h4, h5, h6 {
   border: none;
   background: var(--color-primary-dark);
   color: var(--color-white);
+}
+
+.logout-form {
+    display: inline;
 }
 
 

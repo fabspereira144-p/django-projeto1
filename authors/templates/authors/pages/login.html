@@ -6,9 +6,15 @@
     <div class="main-content center container">
         <h2>Login</h2>
         {% if request.user.is_authenticated %}
-            <p>Bem-vindo, {{ request.user.username }}!</p>
-        {% else %}
-            <p>Por favor, faça login para continuar.</p>
+            <div>
+                Bem-vindo, {{ request.user.username }}!
+                Por favor, 
+                <form class="logout-form" action="{% url 'authors:logout' %}" method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="username" value="{{ request.user.username }}">
+                    <button class="plaintext-button" type="submit">clique aqui</button>
+                </form> para sair.
+            </div>
         {% endif %}
     </div>
 
