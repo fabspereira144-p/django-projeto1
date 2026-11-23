@@ -2,7 +2,7 @@ from django.contrib import messages
 from django.http import Http404
 from django.shortcuts import redirect, render, reverse
 
-from authors.forms import RegisterForm
+from authors.forms import LoginForm, RegisterForm
 
 
 def register_view(request):
@@ -33,7 +33,11 @@ def register_create(request):
     return redirect('authors:register')
 
 def login_view(request):
-    return render(request, 'authors/pages/login.html')
+    form = LoginForm()
+    return render(request, 'authors/pages/login.html', context={
+        'form': form,
+        'form_action': reverse('authors:login_create'),
+    })
 
 def login_create(request):
     return render(request, 'authors/pages/login.html')
