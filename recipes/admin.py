@@ -16,6 +16,8 @@ class RecipeAdmin(admin.ModelAdmin):
     list_per_page = 10
     list_editable = 'is_published',
     ordering = '-id',
-
+    prepopulated_fields = {  # noqa: RUF012
+        'slug': ('title', )
+    }
 
 admin.site.register(Category, CategotyAdmin)
