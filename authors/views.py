@@ -5,6 +5,7 @@ from django.http import Http404
 from django.shortcuts import redirect, render, reverse
 
 from authors.forms import LoginForm, RegisterForm
+from recipes.models import Recipe
 
 
 def register_view(request):
@@ -78,4 +79,11 @@ def logout_view(request):
 
 @login_required(login_url='authors:login', redirect_field_name='next')
 def dashboard_view(request):
-    return render(request, 'authors/pages/dashboard.html', context={})
+    recipes = Recipe.objects.filter(
+        is_published=False,
+        author=request.user,
+    ).order_by('-id')
+
+    return render(request, 'authors/pages/dashboard.html', context={
+        'recipes': recipes,
+    })
