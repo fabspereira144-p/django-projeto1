@@ -47,7 +47,6 @@ def login_create(request):
         raise Http404()
 
     form = LoginForm(request.POST)
-    login_url = reverse('authors:login')
 
     if form.is_valid():
         authenticated_user = authenticate(
@@ -63,15 +62,20 @@ def login_create(request):
     else:
         messages.error(request, 'Erro ao validar o formulário.')
 
-    return redirect(login_url)
+    return redirect(reverse('authors:dashboard'))
 
 @login_required(login_url='authors:login', redirect_field_name='next')
 def logout_view(request):
     if not request.POST:
         return redirect(reverse('authors:login'))
 
-    if request.POST.get('username') != request.user.username:
+    # Verifica se o usuário que está tentando fazer logout é o mesmo que está logado
+    if request.POST.get('username') != request.user.username: # input hidden 
         return redirect(reverse('authors:login'))
 
     logout(request)
     return redirect(reverse('authors:login'))
+
+@login_required(login_url='authors:login', redirect_field_name='next')
+def dashboard_view(request):
+    return render(request, 'authors/pages/dashboard.html', context={})
