@@ -64,6 +64,15 @@ h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-headings);
 }
 
+img {
+    max-width: 100%;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-primary);
+}
+
 /* HEADER */
 .main-header-container {
     background-color: var(--color-primary-dark);
