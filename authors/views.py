@@ -5,6 +5,7 @@ from django.http import Http404
 from django.shortcuts import redirect, render, reverse
 
 from authors.forms import LoginForm, RegisterForm
+from authors.forms.recipe_form import AuthorRecipeForm
 from recipes.models import Recipe
 
 
@@ -94,9 +95,16 @@ def dashboard_recipe_edit(request, id):
         is_published=False,
         author=request.user,
         pk=id,
-    ).order_by('-id')
+    ).first()
 
     if not recipe:
         raise Http404()
 
-    return render(request, 'authors/pages/dashboard_recipe.html', context={})
+    form = AuthorRecipeForm(
+        request.POST or None,
+        instance = recipe,
+    )
+
+    return render(request, 'authors/pages/dashboard_recipe.html', context={
+        'form': form
+    })
