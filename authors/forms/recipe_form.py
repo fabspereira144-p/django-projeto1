@@ -1,23 +1,32 @@
 from django import forms
 
 from recipes.models import Recipe
-from utils.django_forms import add_attr
 
 
 class AuthorRecipeForm(forms.ModelForm):
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        add_attr(self.fields['cover'], 'class', 'span-2')
-        add_attr(self.fields['preparation_steps'], 'class', 'span-2')
-
     class Meta: 
         model = Recipe
         fields = 'title', 'description', 'preparation_time', 'preparation_time_unit', 'servings', 'servings_unit', 'preparation_steps', 'cover'
+        labels = {  # noqa: RUF012
+            'title': 'Título',
+            'description': 'Descrição',
+            'preparation_time': 'Tempo de preparo',
+            'preparation_time_unit': 'Unidade de tempo',
+            'servings': 'Rendimento',
+            'servings_unit': 'Unidade de rendimento',
+            'preparation_steps': 'Modo de preparo',
+            'cover': 'Imagem',
+        }
         widgets = {  # noqa: RUF012
             'cover': forms.FileInput(
                 attrs={
                     'class': 'span-2'
-                }
+                },
+            ),
+            'preparation_steps': forms.Textarea(
+                attrs={
+                    'class': 'span-2'
+                },
             ),
             'servings_unit': forms.Select(
                 choices=(
