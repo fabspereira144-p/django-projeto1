@@ -297,8 +297,12 @@ a {
     background: var(--color-primary-dark);
 }
 
-.plaintext-button {
+.inline-form {
     display: inline;
+}
+
+.plaintext-button {
+    display: inline-block;
     border: none;
     background: none;
     color: var(--color-primary);
