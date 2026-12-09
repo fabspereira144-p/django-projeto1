@@ -66,3 +66,15 @@ class DashboardRecipe(View):
                 )))
     
         return self.render_recipe(form)
+
+@method_decorator(
+    login_required(login_url='authors:login', redirect_field_name='next'),
+    name='dispatch'
+)
+class DashboardRecipeDelete(DashboardRecipe):
+    def post(self, *args, **kwargs):
+        recipe = self.get_recipe(self.request.POST.get('id')) # pega o valor do campo id enviado no corpo da requisição via POST (input hidden no formulário de delete)
+
+        recipe.delete()
+        messages.success(self.request, 'Sua receita foi deletada com sucesso.')
+        return redirect(reverse('authors:dashboard'))

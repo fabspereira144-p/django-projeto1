@@ -143,24 +143,3 @@ def dashboard_recipe_create(request):
         'form': form,
         'form_action': reverse('authors:dashboard_recipe_create')
     })
-
-@login_required(login_url='authors:login', redirect_field_name='next')
-def dashboard_recipe_delete(request):
-    if not request.POST:
-        raise Http404()
-
-    POST = request.POST
-    id = POST.get('id')
-
-    recipe = Recipe.objects.filter(
-        is_published=False,
-        author=request.user,
-        pk=id,
-    ).first()
-
-    if not recipe:
-        raise Http404()
-
-    recipe.delete()
-    messages.success(request, 'Sua receita foi deletada com sucesso.')
-    return redirect(reverse('authors:dashboard'))
