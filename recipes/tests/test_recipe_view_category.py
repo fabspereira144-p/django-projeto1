@@ -9,7 +9,7 @@ class RecipeCategoryViewTests(RecipeTestBase):
     def test_recipe_category_view_function_is_correct(self):
         #Checa se a função de view correta é chamada para a URL da categoria
         view = resolve(reverse('category', kwargs={'category_id': 1000}))
-        self.assertIs(view.func, views.category)
+        self.assertIs(view.func.view_class, views.RecipeListViewCategory)
 
     def test_recipe_category_view_returns_404_if_no_recipes_found(self):
         #Checa se a view da categoria retorna status code 404 caso não haja receitas na categoria

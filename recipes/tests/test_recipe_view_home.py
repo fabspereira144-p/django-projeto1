@@ -11,7 +11,7 @@ class RecipeHomeViewTests(RecipeTestBase):
     def test_recipe_home_view_function_is_correct(self):
         #Checa se a função de view correta é chamada para a URL da home
         view = resolve(reverse('recipes-home'))
-        self.assertIs(view.func, views.home)
+        self.assertIs(view.func.view_class, views.RecipeListViewHome)
 
     def test_recipe_home_view_returns_status_code_200_ok(self):
         #Checa se a view da home retorna status code 200
