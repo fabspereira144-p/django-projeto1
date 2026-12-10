@@ -3,6 +3,7 @@ import os
 from django.db.models import Q
 from django.http import Http404
 from django.shortcuts import get_list_or_404, get_object_or_404, render
+from django.views.generic import ListView
 
 from utils.pagination import make_pagination
 
@@ -11,6 +12,32 @@ from .models import Recipe
 PER_PAGES = os.environ.get('PER_PAGE', '6')
 
 
+class RecipeListViewBase(ListView):
+    model = Recipe # informa qual model será usado para a view
+    context_object_name = 'recipes' # diz o nome da variável que será usada no template para acessar os dados
+    ordering = ['-id']
+    template_name = 'recipes/pages/home.html' 
+
+    def get_queryset(self, *args, **kwargs):
+        qs = super().get_queryset(*args, **kwargs)
+        qs = qs.filter(
+            is_published=True 
+        )
+
+        return qs
+    
+    def get_context_data(self, *args, **kwargs):
+        ctx = super().get_context_data(*args, **kwargs)
+        page_obj, pagination_range = make_pagination(
+            self.request,
+            ctx.get('recipes'),
+            PER_PAGES
+        )
+        ctx.update(
+            {'recipes': page_obj, 'pagination_range': pagination_range}
+        )
+        return ctx
+    
 def home(request):
     recipes = Recipe.objects.filter(
                 is_published=True
