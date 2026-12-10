@@ -3,7 +3,7 @@ import os
 from django.db.models import Q
 from django.http import Http404
 from django.shortcuts import get_object_or_404, render
-from django.views.generic import ListView
+from django.views.generic import DetailView, ListView
 
 from utils.pagination import make_pagination
 
@@ -15,7 +15,7 @@ PER_PAGES = os.environ.get('PER_PAGE', '6')
 class RecipeListViewBase(ListView):
     model = Recipe # informa qual model será usado para a view
     context_object_name = 'recipes' # diz o nome da variável que será usada no template para acessar os dados
-    ordering = ['-id']
+    ordering = ['-id']  # noqa: RUF012
     template_name = 'recipes/pages/home.html' 
 
     def get_queryset(self, *args, **kwargs):
@@ -26,7 +26,7 @@ class RecipeListViewBase(ListView):
 
         return qs
     
-    def get_context_data(self, *args, **kwargs):
+    def get_context_data(self, *args, **kwargs): # responsável por adicionar informações ao contexto da view, que é o dicionário que será passado para o template
         ctx = super().get_context_data(*args, **kwargs)
         page_obj, pagination_range = make_pagination(
             self.request,
@@ -102,4 +102,15 @@ def recipes(request, id):
         'is_detail_page': True,
     })
 
+class RecipeDetail(DetailView):
+    model = Recipe
+    context_object_name = 'recipe'
+    template_name = 'recipes/pages/recipe-view.html'
+    pk_url_kwarg = 'id'
 
+    def get_context_data(self, *args, **kwargs):
+        ctx = super().get_context_data(*args, **kwargs)
+        ctx.update({
+            'is_detail_page': True,
+        })
+        return ctx
