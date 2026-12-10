@@ -21,7 +21,7 @@ class RecipeSearchViewTests(RecipeTestBase):
     def test_recipe_search_term_is_on_page_title_and_escaped(self):
         response = self.client.get(reverse("recipes-search") + "?q=<Teste>")
         self.assertIn(
-            'Search for &quot;&lt;Teste&gt;&quot; | Receitas',
+            'Procura por &quot;&lt;Teste&gt;&quot; | Receitas',
             response.content.decode("utf-8"),
         )
 
