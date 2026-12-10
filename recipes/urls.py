@@ -5,6 +5,6 @@ from . import views
 urlpatterns = [
     path('', views.RecipeListViewHome.as_view(), name="recipes-home"),
     path('recipes/category/<int:category_id>/', views.RecipeListViewCategory.as_view(), name="category"),
-    path('recipes/search/', views.search, name="recipes-search"),
+    path('recipes/search/', views.RecipeListViewSearch.as_view(), name="recipes-search"),
     path('recipes/<int:id>/', views.recipes, name="recipes-recipe"),
 ]
