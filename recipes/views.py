@@ -1,8 +1,7 @@
 import os
 
 from django.db.models import Q
-from django.http import Http404
-from django.shortcuts import get_object_or_404, render
+from django.http import Http404, JsonResponse
 from django.views.generic import DetailView, ListView
 
 from utils.pagination import make_pagination
@@ -114,3 +113,15 @@ class RecipeDetail(DetailView):
             'is_detail_page': True,
         })
         return ctx
+
+class RecipeListViewHomeApi(RecipeListViewBase):
+    template_name = 'recipes/pages/home.html'
+
+    def render_to_response(self, context, **response_kwargs):
+        recipes = self.get_context_data()['recipes']
+        recipes_dict = recipes.object_list.values()
+
+        return JsonResponse(
+            list(recipes_dict),
+            safe=False,
+        )
