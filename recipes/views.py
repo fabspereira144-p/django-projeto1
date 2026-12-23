@@ -1,6 +1,7 @@
 import os
 
 from django.db.models import Q
+from django.forms.models import model_to_dict
 from django.http import Http404, JsonResponse
 from django.views.generic import DetailView, ListView
 
@@ -114,7 +115,7 @@ class RecipeDetail(DetailView):
         })
         return ctx
 
-class RecipeListViewHomeApi(RecipeListViewBase):
+class RecipeListViewHomeAPI(RecipeListViewBase):
     template_name = 'recipes/pages/home.html'
 
     def render_to_response(self, context, **response_kwargs):
@@ -125,3 +126,24 @@ class RecipeListViewHomeApi(RecipeListViewBase):
             list(recipes_dict),
             safe=False,
         )
+
+class RecipeDetailAPI(RecipeDetail):
+    def render_to_response(self, context, **response_kwargs):
+        recipe = self.get_context_data()['recipe']
+        recipe_dict = model_to_dict(recipe)
+
+        recipe_dict['created_at'] = str(recipe.created_at)
+        recipe_dict['updated_at'] = str(recipe.updated_at)
+
+        if recipe_dict.get('cover'): # isso é necessário porque o cover é um campo de imagem, e o model_to_dict não retorna a url da imagem, mas sim o caminho do arquivo no servidor.
+            recipe_dict['cover'] = recipe_dict['cover'].url
+        else:
+            recipe_dict['cover'] = ''
+
+        del recipe_dict['is_published'] 
+
+        return JsonResponse(
+            recipe_dict,
+            safe=False,
+        )
+    
