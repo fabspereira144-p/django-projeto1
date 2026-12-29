@@ -23,7 +23,7 @@ class RecipeListViewBase(ListView):
         qs = qs.filter(
             is_published=True 
         )
-        qs = qs.select_related('author', 'category', 'author__profile')
+        qs = qs.select_related('author', 'category') # otimiza a consulta para trazer os dados do autor e da categoria junto com a receita
 
         return qs
     
